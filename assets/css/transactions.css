@@ -1,0 +1,215 @@
+/* ============================================
+   TRANSACTION HISTORY
+   ============================================ */
+
+.transactions-container {
+    margin-top: 20px;
+}
+
+.transactions-filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 999px;
+    background: white;
+    color: #666;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.filter-btn:hover {
+    border-color: #4CAF50;
+    color: #4CAF50;
+}
+
+.filter-btn.active {
+    background: #4CAF50;
+    border-color: #4CAF50;
+    color: white;
+}
+
+.filter-btn .material-icons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.transactions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.transaction-item {
+    background: white;
+    border-radius: 16px;
+    padding: 18px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    transition: all 0.3s ease;
+}
+
+.transaction-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-color: #d0d8df;
+}
+
+.transaction-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.transaction-icon.deposit {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.transaction-icon.withdraw {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.transaction-icon.spin {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+.transaction-icon.commission {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.transaction-icon .material-icons {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+}
+
+.transaction-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.transaction-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.transaction-meta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.transaction-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.transaction-amount {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.transaction-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.transaction-value.deposit,
+.transaction-value.commission {
+    color: #2e7d32;
+}
+
+.transaction-value.deposit::before,
+.transaction-value.commission::before {
+    content: '+';
+}
+
+.transaction-value.withdraw,
+.transaction-value.spin {
+    color: #c62828;
+}
+
+.transaction-value.withdraw::before,
+.transaction-value.spin::before {
+    content: '-';
+}
+
+.transaction-status {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+}
+
+.transaction-status.completed {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.transaction-status.pending {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+.transaction-status.failed {
+    background: #ffebee;
+    color: #c62828;
+}
+
+@media (max-width: 768px) {
+    .transactions-filters {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .filter-btn span:not(.material-icons) {
+        display: none;
+    }
+
+    .transaction-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .transaction-amount {
+        align-items: flex-start;
+    }
+}

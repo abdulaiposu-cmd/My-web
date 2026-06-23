@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional App - Buy Crops Directly from Farmers</title>
+    
+    <!-- Material Design Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="assets/css/landing.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-landing">
+        <div class="navbar-container">
+            <!-- Logo & Brand -->
+            <div class="navbar-logo">
+                <div class="logo-icon">
+                    <span class="material-icons">local_florist</span>
+                </div>
+                <span class="logo-text">AgroHub</span>
+            </div>
+
+            <!-- Navigation Links (Desktop) -->
+            <div class="navbar-menu">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#marketplace" class="nav-link">Marketplace</a>
+                <a href="#about" class="nav-link">About</a>
+            </div>
+
+            <!-- Auth Buttons -->
+            <div class="navbar-auth">
+                <a href="index.html" class="mdc-button login-btn-header">
+                    <span class="mdc-button__label">Login</span>
+                </a>
+                <a href="index.html" class="mdc-button mdc-button--raised signup-btn-header">
+                    <span class="mdc-button__label">Sign Up</span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span class="material-icons">menu</span>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#features" class="mobile-nav-link">Features</a>
+            <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+            <a href="#marketplace" class="mobile-nav-link">Marketplace</a>
+            <a href="#about" class="mobile-nav-link">About</a>
+            <div class="mobile-auth">
+                <a href="index.html" class="mdc-button login-btn">
+                    <span class="mdc-button__label">Login</span>
+                </a>
+                <a href="index.html" class="mdc-button mdc-button--raised signup-btn">
+                    <span class="mdc-button__label">Sign Up</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="background-decoration bg-circle-1"></div>
+            <div class="background-decoration bg-circle-2"></div>
+            <div class="background-decoration bg-circle-3"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    Empowering Farmers & Buyers<br>Across Sierra Leone
+                </h1>
+
+                <p class="hero-subtitle">
+                    Buy crops directly from trusted farmers. Invest in agriculture. 
+                    Track market prices in real-time.
+                </p>
+
+                <div class="hero-description">
+                    <div class="description-item">
+                        <span class="material-icons">verified</span>
+                        <span>Verified Farmers</span>
+                    </div>
+                    <div class="description-item">
+                        <span class="material-icons">trending_up</span>
+                        <span>Market Prices</span>
+                    </div>
+                    <div class="description-item">
+                        <span class="material-icons">security</span>
+                        <span>Secure Transactions</span>
+                    </div>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="index.html#signup" class="mdc-button mdc-button--raised btn-primary">
+                        <span class="mdc-button__ripple"></span>
+                        <span class="material-icons">play_arrow</span>
+                        <span class="mdc-button__label">Get Started</span>
+                    </a>
+                    <a href="#marketplace" class="mdc-button btn-secondary">
+                        <span class="mdc-button__ripple"></span>
+                        <span class="material-icons">shopping_cart</span>
+                        <span class="mdc-button__label">Explore Marketplace</span>
+                    </a>
+                </div>
+
+                <!-- Stats -->
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Farmers</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Products</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">50K+</div>
+                        <div class="stat-label">Users</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="hero-illustration">
+                    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Farmer -->
+                        <circle cx="200" cy="100" r="25" fill="#8B7355"/>
+                        <rect x="165" y="130" width="70" height="80" rx="10" fill="#4CAF50"/>
+                        <rect x="175" y="130" width="50" height="100" rx="5" fill="#66BB6A"/>
+                        
+                        <!-- Farm Field -->
+                        <ellipse cx="200" cy="250" rx="150" ry="80" fill="#7CB342" opacity="0.3"/>
+                        <ellipse cx="200" cy="260" rx="140" ry="70" fill="#9CCC65"/>
+                        
+                        <!-- Crops/Plants -->
+                        <g id="plant">
+                            <line x1="100" y1="260" x2="100" y2="200" stroke="#558B2F" stroke-width="3"/>
+                            <ellipse cx="100" cy="190" rx="15" ry="20" fill="#558B2F"/>
+                            <ellipse cx="90" cy="200" rx="12" ry="18" fill="#558B2F"/>
+                            <ellipse cx="110" cy="200" rx="12" ry="18" fill="#558B2F"/>
+                        </g>
+                        <use href="#plant" x="50" y="0"/>
+                        <use href="#plant" x="100" y="0"/>
+                        <use href="#plant" x="150" y="0"/>
+                        <use href="#plant" x="200" y="0"/>
+                        <use href="#plant" x="250" y="0"/>
+                        <use href="#plant" x="300" y="0"/>
+                        
+                        <!-- Sun -->
+                        <circle cx="350" cy="60" r="30" fill="#FDD835"/>
+                        <line x1="350" y1="20" x2="350" y2="0" stroke="#FDD835" stroke-width="3"/>
+                        <line x1="390" y1="60" x2="410" y2="60" stroke="#FDD835" stroke-width="3"/>
+                        <line x1="380" y1="30" x2="395" y2="15" stroke="#FDD835" stroke-width="3"/>
+                        <line x1="380" y1="90" x2="395" y2="105" stroke="#FDD835" stroke-width="3"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="section-container">
+            <h2 class="section-title">Why Choose AgroHub?</h2>
+            <p class="section-subtitle">Everything you need for agricultural success</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon farmers-icon">
+                        <span class="material-icons">groups</span>
+                    </div>
+                    <h3>Direct from Farmers</h3>
+                    <p>Connect directly with verified farmers and eliminate middlemen. Fair prices for everyone.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon market-icon">
+                        <span class="material-icons">trending_up</span>
+                    </div>
+                    <h3>Real-Time Prices</h3>
+                    <p>Track market prices in real-time. Make informed decisions with live market data.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon secure-icon">
+                        <span class="material-icons">lock</span>
+                    </div>
+                    <h3>Secure Trading</h3>
+                    <p>Safe and secure transactions with built-in escrow protection for buyers and sellers.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon quality-icon">
+                        <span class="material-icons">verified_user</span>
+                    </div>
+                    <h3>Quality Assured</h3>
+                    <p>All farmers are verified and their products quality-checked before listing.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon invest-icon">
+                        <span class="material-icons">savings</span>
+                    </div>
+                    <h3>Investment Options</h3>
+                    <p>Invest in agricultural projects and receive returns. Support farming growth.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon support-icon">
+                        <span class="material-icons">headset_mic</span>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Dedicated customer support team ready to help farmers and buyers anytime.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="section-container">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Three simple steps to get started</p>
+
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Create Account</h3>
+                    <p>Sign up as a buyer or farmer. Complete your profile with details.</p>
+                    <div class="step-icon">
+                        <span class="material-icons">person_add</span>
+                    </div>
+                </div>
+
+                <div class="step-arrow">
+                    <span class="material-icons">arrow_forward</span>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Browse & Connect</h3>
+                    <p>Browse products or showcase your crops. Connect with partners.</p>
+                    <div class="step-icon">
+                        <span class="material-icons">search</span>
+                    </div>
+                </div>
+
+                <div class="step-arrow">
+                    <span class="material-icons">arrow_forward</span>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Trade & Grow</h3>
+                    <p>Complete transactions securely and scale your business.</p>
+                    <div class="step-icon">
+                        <span class="material-icons">trending_up</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marketplace Preview Section -->
+    <section id="marketplace" class="marketplace-preview">
+        <div class="section-container">
+            <h2 class="section-title">Featured Products</h2>
+            <p class="section-subtitle">Fresh from trusted farmers</p>
+
+            <div class="products-grid">
+                <div class="product-card-preview">
+                    <div class="product-image">
+                        <div class="image-placeholder rice">
+                            <span class="material-icons">spa</span>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Premium Rice</h4>
+                        <p class="product-farmer">By Farmer John</p>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                        </div>
+                        <div class="product-price">Le 25,000 per bag</div>
+                    </div>
+                </div>
+
+                <div class="product-card-preview">
+                    <div class="product-image">
+                        <div class="image-placeholder cassava">
+                            <span class="material-icons">local_florist</span>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Fresh Cassava</h4>
+                        <p class="product-farmer">By Farmer Mary</p>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                        </div>
+                        <div class="product-price">Le 12,000 per basket</div>
+                    </div>
+                </div>
+
+                <div class="product-card-preview">
+                    <div class="product-image">
+                        <div class="image-placeholder coconut">
+                            <span class="material-icons">emoji_nature</span>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Organic Coconut</h4>
+                        <p class="product-farmer">By Farmer Ahmed</p>
+                        <div class="product-rating">
+                            <span class="stars">★★★★☆</span>
+                        </div>
+                        <div class="product-price">Le 8,000 per unit</div>
+                    </div>
+                </div>
+
+                <div class="product-card-preview">
+                    <div class="product-image">
+                        <div class="image-placeholder pepper">
+                            <span class="material-icons">kitchen</span>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Hot Peppers</h4>
+                        <p class="product-farmer">By Farmer Ama</p>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                        </div>
+                        <div class="product-price">Le 18,000 per crate</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="marketplace-cta">
+                <a href="#" class="mdc-button mdc-button--raised">
+                    <span class="material-icons">shopping_cart</span>
+                    <span class="mdc-button__label">Explore Full Marketplace</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="section-container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About AgroHub</h2>
+                    <p>AgroHub is revolutionizing agriculture in Sierra Leone by connecting farmers directly with buyers and investors. We believe in fair trade, sustainable farming, and empowering rural communities.</p>
+                    
+                    <div class="about-values">
+                        <div class="value-item">
+                            <span class="material-icons">check_circle</span>
+                            <div>
+                                <h4>Fair Trade</h4>
+                                <p>Ensuring fair prices for farmers and quality products for buyers</p>
+                            </div>
+                        </div>
+                        <div class="value-item">
+                            <span class="material-icons">check_circle</span>
+                            <div>
+                                <h4>Sustainable</h4>
+                                <p>Promoting environmentally responsible farming practices</p>
+                            </div>
+                        </div>
+                        <div class="value-item">
+                            <span class="material-icons">check_circle</span>
+                            <div>
+                                <h4>Community</h4>
+                                <p>Strengthening rural communities through better market access</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="about-placeholder">
+                        <span class="material-icons">agriculture</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Transform Agriculture?</h2>
+            <p>Join thousands of farmers and buyers already using AgroHub</p>
+            <a href="index.html" class="mdc-button mdc-button--raised btn-cta">
+                <span class="mdc-button__label">Get Started Today</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AgroHub</h3>
+                    <p>Empowering agriculture in Sierra Leone</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#marketplace">Marketplace</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AgroHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/landing.js"></script>
+</body>
+</html>

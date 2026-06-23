@@ -1,0 +1,489 @@
+/* ============================================
+   GLOBAL STYLES & RESET
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ============================================
+   APP CONTAINER
+   ============================================ */
+
+.app-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Background decoration */
+.background-decoration {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    top: -100px;
+    right: -100px;
+    z-index: 1;
+}
+
+.background-decoration::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    bottom: 50px;
+    left: -150px;
+}
+
+/* ============================================
+   AUTH CONTAINER
+   ============================================ */
+
+.auth-container {
+    position: relative;
+    z-index: 10;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 450px;
+    padding: 50px 40px;
+    animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Logo Section */
+.logo-section {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo-circle {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: white;
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+.logo-circle .material-icons {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+}
+
+.app-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.app-subtitle {
+    font-size: 14px;
+    color: #999;
+    font-weight: 300;
+}
+
+/* ============================================
+   FORMS WRAPPER & STYLING
+   ============================================ */
+
+.forms-wrapper {
+    position: relative;
+    height: auto;
+}
+
+.auth-form {
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+    transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+    transform: translateX(50px);
+}
+
+.auth-form.active-form {
+    opacity: 1;
+    position: relative;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+.form-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.form-subtitle {
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 30px;
+}
+
+/* ============================================
+   FORM INPUTS
+   ============================================ */
+
+.mdc-text-field {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.mdc-text-field--filled {
+    background-color: #f5f5f5;
+    border-radius: 8px;
+}
+
+.mdc-text-field__input {
+    padding-top: 16px;
+    padding-bottom: 12px;
+    font-size: 14px;
+    color: #333;
+}
+
+.mdc-text-field__input::placeholder {
+    color: #bbb;
+}
+
+.mdc-floating-label {
+    font-size: 12px;
+    color: #999;
+}
+
+.mdc-text-field--filled .mdc-floating-label {
+    left: 16px;
+}
+
+.mdc-text-field--focused .mdc-floating-label {
+    color: #667eea;
+}
+
+.mdc-line-ripple::after {
+    border-bottom-color: #667eea;
+}
+
+.error-message {
+    display: none;
+    font-size: 12px;
+    color: #d32f2f;
+    margin-top: -16px;
+    margin-bottom: 12px;
+}
+
+.error-message.show {
+    display: block;
+}
+
+.mdc-text-field.error {
+    background-color: #ffebee;
+}
+
+/* ============================================
+   FORM OPTIONS & LINKS
+   ============================================ */
+
+.form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    gap: 8px;
+}
+
+.remember-text {
+    font-size: 13px;
+    color: #666;
+    margin-left: 5px;
+}
+
+.forgot-password {
+    text-decoration: none;
+    color: #667eea;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.forgot-password:hover {
+    color: #764ba2;
+}
+
+/* ============================================
+   CHECKBOX STYLES
+   ============================================ */
+
+.mdc-checkbox {
+    margin-right: 8px;
+}
+
+.mdc-checkbox__native-control:checked ~ .mdc-checkbox__background {
+    background-color: #667eea;
+    border-color: #667eea;
+}
+
+.mdc-checkbox__checkmark-path {
+    stroke: #667eea !important;
+}
+
+.terms-checkbox {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.terms-text {
+    font-size: 13px;
+    color: #666;
+    margin-left: 8px;
+    line-height: 1.5;
+}
+
+.terms-text a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.terms-text a:hover {
+    text-decoration: underline;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.mdc-button--raised {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.login-btn,
+.signup-btn {
+    background-color: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white !important;
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+
+.login-btn:hover,
+.signup-btn:hover {
+    box-shadow: 0 12px 30px rgba(102, 126, 234, 0.5);
+    transform: translateY(-2px);
+}
+
+.login-btn:active,
+.signup-btn:active {
+    transform: translateY(0);
+}
+
+/* ============================================
+   FORM TOGGLE
+   ============================================ */
+
+.form-toggle {
+    text-align: center;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.form-toggle p {
+    font-size: 13px;
+    color: #666;
+    margin: 0;
+}
+
+.toggle-link {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.toggle-link:hover {
+    color: #764ba2;
+}
+
+    
+
+.success-message {
+    display: none;
+    text-align: center;
+    padding: 30px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.6s ease-out;
+    position: relative;
+    z-index: 10;
+    max-width: 450px;
+}
+
+.success-message.show {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.success-message .material-icons {
+    font-size: 60px;
+    color: #4caf50;
+    margin-bottom: 15px;
+    animation: scaleIn 0.6s ease-out;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+.success-message p {
+    font-size: 18px;
+    color: #333;
+    margin: 0;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 600px) {
+    .auth-container {
+        max-width: 100%;
+        margin: 20px;
+        padding: 30px 20px;
+    }
+
+    .logo-circle {
+        width: 60px;
+        height: 60px;
+    }
+
+    .logo-circle .material-icons {
+        font-size: 35px;
+        width: 35px;
+        height: 35px;
+    }
+
+    .app-title {
+        font-size: 24px;
+    }
+
+    .form-title {
+        font-size: 20px;
+    }
+
+    .form-options {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .forgot-password {
+        width: 100%;
+        display: block;
+        margin-top: 8px;
+    }
+
+    .mdc-text-field__input {
+        padding-top: 14px;
+        padding-bottom: 10px;
+        font-size: 13px;
+    }
+
+    .background-decoration {
+        display: none;
+    }
+}
+
+@media (max-width: 400px) {
+    .auth-container {
+        padding: 20px 15px;
+    }
+
+    .app-title {
+        font-size: 20px;
+    }
+
+    .form-title {
+        font-size: 18px;
+    }
+
+    .form-subtitle {
+        font-size: 12px;
+    }
+
+    .mdc-button--raised {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+
+/* ============================================
+   FOCUS & ACCESSIBILITY
+   ============================================ */
+
+input:focus {
+    outline: none;
+}
+
+button:focus {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+a:focus {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}

@@ -1,0 +1,22 @@
+{
+  "name": "professional-web-app",
+  "version": "1.0.0",
+  "description": "Professional Web Application with Login & Registration",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server -p 8000 -o",
+    "dev": "npx http-server -p 8000",
+    "serve": "npx http-server"
+  },
+  "keywords": [
+    "authentication",
+    "login",
+    "registration",
+    "web-app"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Auth - Login & Registration</title>
+    
+    <!-- Material Design Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- Material Design Components CSS -->
+    <link href="https://unpkg.com/material-components-web@latest/dist/material-components-web.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Background decorative elements -->
+        <div class="background-decoration"></div>
+        
+        <!-- Main Content -->
+        <div class="auth-container">
+            <!-- Logo/Brand -->
+            <div class="logo-section">
+                <div class="logo-circle">
+                    <span class="material-icons">security</span>
+                </div>
+                <h1 class="app-title">Professional App</h1>
+                <p class="app-subtitle">Secure & Modern Authentication</p>
+            </div>
+
+            <!-- Auth Forms Container -->
+            <div class="forms-wrapper">
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form active-form">
+                    <h2 class="form-title">Login</h2>
+                    <p class="form-subtitle">Welcome back! Please login to your account</p>
+
+                    <!-- Email Input -->
+                    <div class="mdc-text-field mdc-text-field--filled email-input">
+                        <input class="mdc-text-field__input" type="email" id="loginEmail" name="email" required>
+                        <span class="mdc-floating-label" id="loginEmail-label">Email Address</span>
+                        <span class="mdc-line-ripple"></span>
+                    </div>
+                    <span class="error-message" id="loginEmailError"></span>
+
+                    <!-- Password Input -->
+                    <div class="mdc-text-field mdc-text-field--filled password-input">
+                        <input class="mdc-text-field__input" type="password" id="loginPassword" name="password" required>
+                        <span class="mdc-floating-label" id="loginPassword-label">Password</span>
+                        <span class="mdc-line-ripple"></span>
+                    </div>
+                    <span class="error-message" id="loginPasswordError"></span>
+
+                    <!-- Remember Me & Forgot Password -->
+                    <div class="form-options">
+                        <label class="mdc-checkbox">
+                            <input type="checkbox" class="mdc-checkbox__native-control" id="rememberMe">
+                            <div class="mdc-checkbox__background">
+                                <svg class="mdc-checkbox__checkmark" viewBox="0 0 24 24">
+                                    <path class="mdc-checkbox__checkmark-path" fill="none" d="M1.73,12.91 8.1,19.28 22.79,4.59" />
+                                </svg>
+                            </div>
+                        </label>
+                        <span class="remember-text">Remember me</span>
+                        <a href="#" class="forgot-password">Forgot password?</a>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="mdc-button mdc-button--raised login-btn">
+                        <span class="mdc-button__ripple"></span>
+                        <span class="mdc-button__label">Login</span>
+                    </button>
+
+                    <!-- Toggle to Registration -->
+                    <div class="form-toggle">
+                        <p>Don't have an account? <a href="#" class="toggle-link" onclick="toggleForms(event)">Sign Up</a></p>
+                    </div>
+                </form>
+
+                <!-- Registration Form -->
+                <form id="registrationForm" class="auth-form">
+                    <h2 class="form-title">Create Account</h2>
+                    <p class="form-subtitle">Join us today and get started</p>
+
+                    <!-- Full Name Input -->
+                    <div class="mdc-text-field mdc-text-field--filled">
+                        <input class="mdc-text-field__input" type="text" id="fullName" name="fullName" required>
+                        <span class="mdc-floating-label" id="fullName-label">Full Name</span>
+                        <span class="mdc-line-ripple"></span>
+                    </div>
+                    <span class="error-message" id="fullNameError"></span>
+
+                    <!-- Email Input -->
+                    <div class="mdc-text-field mdc-text-field--filled email-input">
+                        <input class="mdc-text-field__input" type="email" id="signupEmail" name="email" required>
+                        <span class="mdc-floating-label" id="signupEmail-label">Email Address</span>
+                        <span class="mdc-line-ripple"></span>
+                    </div>
+                    <span class="error-message" id="signupEmailError"></span>
+
+                    <!-- Password Input -->
+                    <div class="mdc-text-field mdc-text-field--filled password-input">
+                        <input class="mdc-text-field__input" type="password" id="signupPassword" name="password" required>
+                        <span class="mdc-floating-label" id="signupPassword-label">Password</span>
+                        <span class="mdc-line-ripple"></span>
+                    </div>
+                    <span class="error-message" id="signupPasswordError"></span>
+
+                    <!-- Confirm Password Input -->
+                    <div class="mdc-text-field mdc-text-field--filled password-input">
+                        <input class="mdc-text-field__input" type="password" id="confirmPassword" name="confirmPassword" required>
+                        <span class="mdc-floating-label" id="confirmPassword-label">Confirm Password</span>
+                        <span class="mdc-line-ripple"></span>
+                    </div>
+                    <span class="error-message" id="confirmPasswordError"></span>
+
+                    <!-- Terms & Conditions -->
+                    <label class="mdc-checkbox terms-checkbox">
+                        <input type="checkbox" class="mdc-checkbox__native-control" id="termsCheckbox" required>
+                        <div class="mdc-checkbox__background">
+                            <svg class="mdc-checkbox__checkmark" viewBox="0 0 24 24">
+                                <path class="mdc-checkbox__checkmark-path" fill="none" d="M1.73,12.91 8.1,19.28 22.79,4.59" />
+                            </svg>
+                        </div>
+                        <span class="terms-text">I agree to the <a href="#">Terms & Conditions</a></span>
+                    </label>
+                    <span class="error-message" id="termsError"></span>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="mdc-button mdc-button--raised signup-btn">
+                        <span class="mdc-button__ripple"></span>
+                        <span class="mdc-button__label">Sign Up</span>
+                    </button>
+
+                    <!-- Toggle to Login -->
+                    <div class="form-toggle">
+                        <p>Already have an account? <a href="#" class="toggle-link" onclick="toggleForms(event)">Login</a></p>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Success Message -->
+            <div id="successMessage" class="success-message">
+                <span class="material-icons">check_circle</span>
+                <p id="successText">Success!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/material-components-web@latest/dist/material-components-web.min.js"></script>
+    <script src="assets/js/auth.js"></script>
+</body>
+</html>

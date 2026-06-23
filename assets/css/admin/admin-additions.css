@@ -1,0 +1,20 @@
+/* Product Image Styling */
+.admin-table img {
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+/* Investment Chart Container */
+#investmentChart {
+    max-height: 300px;
+    width: 100%;
+}
+
+.chart-legend {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+    font-size: 13px;
+}

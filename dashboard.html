@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment Dashboard - AgroHub</title>
+    
+    <!-- Material Design Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- Material Design Components CSS -->
+    <link href="https://unpkg.com/material-components-web@latest/dist/material-components-web.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/transactions.css">
+</head>
+<body>
+    <!-- Top Balance Bar -->
+    <div class="top-bar">
+        <div class="balance-section">
+            <div class="balance-info">
+                <p class="balance-label">Available Balance</p>
+                <h2 class="balance-amount" id="balanceAmount">Le 1,250,000</h2>
+                <p class="balance-currency">Sierra Leone Leone (SLE)</p>
+            </div>
+            
+            <!-- Deposit & Withdraw Buttons -->
+            <div class="balance-actions">
+                <button class="btn-deposit" id="depositBtn">
+                    <span class="material-icons">add_circle</span>
+                    <span>Deposit</span>
+                </button>
+                <button class="btn-withdraw" id="withdrawBtn">
+                    <span class="material-icons">remove_circle</span>
+                    <span>Withdraw</span>
+                </button>
+            </div>
+            
+            <div class="top-actions">
+                <button id="notificationsBtn" class="action-btn" title="Notifications">
+                    <span class="material-icons">notifications</span>
+                    <span id="notificationsBadge" class="notification-badge"></span>
+                </button>
+                <div class="user-profile-mini">
+                    <div class="user-avatar-mini" id="userAvatarMini">
+                        <span class="material-icons">account_circle</span>
+                    </div>
+                    <div class="user-dropdown-mini">
+                        <div class="dropdown-header-mini">
+                            <p class="user-name" id="userName">User Name</p>
+                            <p class="user-email" id="userEmail">user@email.com</p>
+                        </div>
+                        <hr>
+                        <a href="#" class="dropdown-item-mini" id="topSettingsBtn" data-section="settings">
+                            <span class="material-icons">settings</span>
+                            Settings
+                        </a>
+                        <a href="#" class="dropdown-item-mini" id="topAboutBtn" data-section="about">
+                            <span class="material-icons">info</span>
+                            About
+                        </a>
+                        <hr>
+                        <a href="#" class="dropdown-item-mini logout-btn" id="logoutBtn">
+                            <span class="material-icons">logout</span>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Home Section -->
+        <section id="homeSection" class="content-section active">
+            <div class="section-header">
+                <h1>Welcome Home</h1>
+                <p>Manage your account and explore our services</p>
+            </div>
+
+            <div class="content-grid">
+                <!-- How to Earn Tab -->
+                <div class="how-to-earn-section">
+                    <h2>How to Earn</h2>
+                    <div class="earn-tabs">
+                        <button class="earn-tab-btn active" data-tab="earn-now">
+                            <span class="material-icons">trending_up</span>
+                            <span>Earn Now</span>
+                        </button>
+                        <button class="earn-tab-btn" data-tab="invite-friends">
+                            <span class="material-icons">people</span>
+                            <span>Invite Friends</span>
+                        </button>
+                        <button class="earn-tab-btn" data-tab="rewards">
+                            <span class="material-icons">card_giftcard</span>
+                            <span>Rewards</span>
+                        </button>
+                    </div>
+
+                    <div class="earn-content">
+                        <div class="earn-tab-content active" id="earn-now">
+                            <h3>Start Earning Now</h3>
+                            <p>Get started with our earning opportunities and begin building your passive income stream.</p>
+                            <ul class="earn-list">
+                                <li>Complete tasks and challenges</li>
+                                <li>Invest in premium products</li>
+                                <li>Build your network</li>
+                            </ul>
+                            <button class="mdc-button mdc-button--raised">Get Started</button>
+                        </div>
+
+                        <div class="earn-tab-content" id="invite-friends">
+                            <h3>Invite Friends & Earn</h3>
+                            <p>Share your referral link and invite code. Your friends can register with your code for rewards.</p>
+                            <div class="invite-card">
+                                <div class="invite-field">
+                                    <label for="inviteLinkInput">The URL link:</label>
+                                    <div class="invite-row">
+                                        <input id="inviteLinkInput" type="text" readonly value="https://sl.richves.com/user/register?invite_code=6243809">
+                                        <button id="copyInviteLinkBtn" class="mdc-button mdc-button--outlined">Copy Link</button>
+                                    </div>
+                                </div>
+                                <div class="invite-field">
+                                    <label for="inviteCodeInput">Invitation code:</label>
+                                    <div class="invite-row">
+                                        <input id="inviteCodeInput" type="text" readonly value="6243809">
+                                        <button id="copyInviteCodeBtn" class="mdc-button mdc-button--outlined">Copy Code</button>
+                                    </div>
+                                </div>
+                                <div class="invite-summary">
+                                    <div class="invite-total">
+                                        <h4>Total invited</h4>
+                                        <p id="totalInvited">0</p>
+                                    </div>
+                                </div>
+                                <div class="invite-parties">
+                                    <div class="party-card">
+                                        <div class="party-card-header">
+                                            <h4>1st Party Invitation</h4>
+                                            <span>10% commission</span>
+                                        </div>
+                                        <p class="party-count"><span id="party1Count">0</span> invited</p>
+                                        <p class="party-commission">Projected commission: <strong id="party1Commission">Le 0</strong></p>
+                                        <ul class="party-invite-list" id="party1List"></ul>
+                                    </div>
+                                    <div class="party-card">
+                                        <div class="party-card-header">
+                                            <h4>2nd Invitation</h4>
+                                            <span>5% commission</span>
+                                        </div>
+                                        <p class="party-count"><span id="party2Count">0</span> invited</p>
+                                        <p class="party-commission">Projected commission: <strong id="party2Commission">Le 0</strong></p>
+                                        <ul class="party-invite-list" id="party2List"></ul>
+                                    </div>
+                                    <div class="party-card">
+                                        <div class="party-card-header">
+                                            <h4>3rd Invitation</h4>
+                                            <span>2% commission</span>
+                                        </div>
+                                        <p class="party-count"><span id="party3Count">0</span> invited</p>
+                                        <p class="party-commission">Projected commission: <strong id="party3Commission">Le 0</strong></p>
+                                        <ul class="party-invite-list" id="party3List"></ul>
+                                    </div>
+                                </div>
+                                <p class="invite-note">Each party shows the users you invited and the commission tier they belong to.</p>
+                            </div>
+                        </div>
+
+                        <div class="earn-tab-content" id="rewards">
+                            <div class="lucky-spin-container">
+                                <div class="spin-header">
+                                    <h3>🎡 Lucky Spin Wheel</h3>
+                                    <p>Get one free spin for each successful referral!</p>
+                                </div>
+
+                                <div class="spin-info-section">
+                                    <div class="spin-stats">
+                                        <div class="spin-counter">
+                                            <span class="counter-label">Available Spins</span>
+                                            <span class="counter-value" id="availableSpins">0</span>
+                                        </div>
+                                        <div class="spin-reward-box" id="rewardBox" style="display:none;">
+                                            <span class="reward-emoji">🎉</span>
+                                            <p class="reward-label">Congratulations!</p>
+                                            <p class="reward-amount" id="rewardAmount">Le 0</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="wheel-wrapper">
+                                    <div class="wheel-container">
+                                        <canvas id="wheelCanvas" width="500" height="500" class="spin-wheel-canvas"></canvas>
+                                        <div class="wheel-pointer"></div>
+                                    </div>
+                                </div>
+
+                                <div class="spin-button-container">
+                                    <button class="lucky-spin-btn" id="spinButton" disabled>
+                                        <span class="material-icons">casino</span>
+                                        SPIN NOW
+                                    </button>
+                                    <p class="spin-hint">Invite friends to get more spins!</p>
+                                </div>
+
+                                <div class="spin-history">
+                                    <h4>Recent Wins</h4>
+                                    <ul class="history-list" id="spinHistory">
+                                        <li class="history-item">Your spin history will appear here</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marketplace Section -->
+        <section id="marketplaceSection" class="content-section">
+            <div class="section-header">
+                <h1>Marketplace</h1>
+                <p>Discover and purchase premium products and services</p>
+            </div>
+
+            <div class="marketplace-grid" id="marketplaceGrid"></div>
+        </section>
+
+        <!-- Orders Section -->
+        <section id="ordersSection" class="content-section">
+            <div class="section-header">
+                <h1>Orders</h1>
+                <p>Manage and track all your orders</p>
+                <button class="mdc-button mdc-button--raised new-project-btn">
+                    <span class="mdc-button__ripple"></span>
+                    <span class="material-icons">add</span>
+                    <span class="mdc-button__label">New Order</span>
+                </button>
+            </div>
+
+            <div class="orders-list" id="ordersList"></div>
+        </section>
+
+        <!-- Notifications Screen -->
+        <section id="notificationsSection" class="content-section">
+            <div class="section-header">
+                <div>
+                    <h1>Notifications</h1>
+                    <p>Announcements and private messages from the system or admin.</p>
+                </div>
+            </div>
+
+            <div class="notifications-grid">
+                <div class="notification-panel announcements-panel">
+                    <div class="panel-header">
+                        <h2>Announcements</h2>
+                        <p>General updates, promotions, and system alerts.</p>
+                    </div>
+                    <ul id="announcementsList" class="notification-list"></ul>
+                </div>
+
+                <div class="notification-panel messages-panel">
+                    <div class="panel-header">
+                        <h2>Messages</h2>
+                        <p>Deposit, withdrawal, and private admin messages.</p>
+                    </div>
+                    <ul id="messagesList" class="notification-list"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Screen -->
+        <section id="settingsSection" class="content-section">
+            <div class="section-header">
+                <div>
+                    <h1>Settings</h1>
+                    <p>Control notifications, security, and account preferences.</p>
+                </div>
+            </div>
+
+            <div class="settings-screen">
+                <div class="settings-card">
+                    <div class="settings-group">
+                        <h2>Account Settings</h2>
+                        <div class="settings-item">
+                            <span class="settings-label">Full Name</span>
+                            <strong id="settingsFullName">User Name</strong>
+                        </div>
+                        <div class="settings-item">
+                            <span class="settings-label">Email</span>
+                            <strong id="settingsEmail">user@email.com</strong>
+                        </div>
+                        <div class="settings-item">
+                            <span class="settings-label">Currency</span>
+                            <strong>Sierra Leone Leone (SLE)</strong>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h2>Notification Preferences</h2>
+                        <label class="toggle-row">
+                            <input type="checkbox" id="notifyAnnouncements" checked>
+                            <span>Announcements</span>
+                        </label>
+                        <label class="toggle-row">
+                            <input type="checkbox" id="notifyMessages" checked>
+                            <span>Messages</span>
+                        </label>
+                        <label class="toggle-row">
+                            <input type="checkbox" id="notifyPromotions">
+                            <span>Promotions & Offers</span>
+                        </label>
+                    </div>
+
+                    <div class="settings-group">
+                        <h2>Profile</h2>
+                        <div class="form-group">
+                            <label>Profile Picture</label>
+                            <input type="file" id="profilePictureInput" accept="image/*">
+                            <div class="profile-preview" id="profilePreview"></div>
+                        </div>
+                        <button class="btn-submit" id="saveSettingsBtn">Save Settings</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deposit Screen -->
+        <section id="depositSection" class="content-section">
+            <div class="section-header">
+                <div>
+                    <h1>Deposit Funds</h1>
+                    <p>Add money to your AgroHub balance quickly and securely.</p>
+                </div>
+                <button class="mdc-button mdc-button--outlined section-close" id="closeDepositScreenBtn">
+                    <span class="material-icons">arrow_back</span>
+                    <span>Back</span>
+                </button>
+            </div>
+
+            <div class="transaction-screen">
+                <div class="transaction-card">
+                    <div class="transaction-summary">
+                        <span>Available Balance</span>
+                        <strong id="depositBalance">Le 1,250,000</strong>
+                    </div>
+
+                    <form id="depositForm" class="transaction-form">
+                        <div class="form-group">
+                            <label for="depositAmount">Amount (SLE)</label>
+                            <input type="number" id="depositAmount" name="amount" placeholder="Enter amount" min="1000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="depositMethod">Payment Method</label>
+                            <select id="depositMethod" name="method" required>
+                                <option value="">Select payment method</option>
+                                <option value="bank">Bank Transfer</option>
+                                <option value="momo">Mobile Money (Vodafone/Orange)</option>
+                                <option value="card">Credit/Debit Card</option>
+                                <option value="check">Check</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="depositDescription">Description</label>
+                            <textarea id="depositDescription" name="description" placeholder="Optional notes" rows="4"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-cancel" id="cancelDepositBtn">Cancel</button>
+                            <button type="submit" class="btn-submit">Confirm Deposit</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Withdraw Screen -->
+        <section id="withdrawSection" class="content-section">
+            <div class="section-header">
+                <div>
+                    <h1>Withdraw Funds</h1>
+                    <p>Request a withdrawal to your bank account or mobile wallet.</p>
+                </div>
+                <button class="mdc-button mdc-button--outlined section-close" id="closeWithdrawScreenBtn">
+                    <span class="material-icons">arrow_back</span>
+                    <span>Back</span>
+                </button>
+            </div>
+
+            <div class="transaction-screen">
+                <div class="transaction-card">
+                    <div class="transaction-summary withdraw-summary">
+                        <span>Available Balance</span>
+                        <strong id="withdrawBalance">Le 1,250,000</strong>
+                    </div>
+
+                    <form id="withdrawForm" class="transaction-form">
+                        <div class="form-group">
+                            <label for="withdrawAmount">Amount (SLE)</label>
+                            <input type="number" id="withdrawAmount" name="amount" placeholder="Enter amount" min="1000" required>
+                            <small id="maxWithdraw">Max: Le 1,250,000</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="withdrawMethod">Withdrawal Method</label>
+                            <select id="withdrawMethod" name="method" required>
+                                <option value="">Select withdrawal method</option>
+                                <option value="bank">Bank Transfer</option>
+                                <option value="momo">Mobile Money (Vodafone/Orange)</option>
+                                <option value="check">Check</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="bankAccount">Account / Phone Number</label>
+                            <input type="text" id="bankAccount" name="account" placeholder="Enter account or phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="withdrawDescription">Description</label>
+                            <textarea id="withdrawDescription" name="description" placeholder="Optional notes" rows="4"></textarea>
+                        </div>
+                        <div class="withdrawal-info">
+                            <p><strong>Processing Fee:</strong> 0.4% of transaction</p>
+                            <p><strong>Processing Time:</strong> 1-3 business days</p>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-cancel" id="cancelWithdrawBtn">Cancel</button>
+                            <button type="submit" class="btn-submit">Confirm Withdrawal</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="aboutSection" class="content-section">
+            <div class="section-header">
+                <h1>About Us</h1>
+                <p>Learn more about our company and mission</p>
+            </div>
+
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Our Mission</h2>
+                    <p>We are dedicated to providing world-class digital solutions that empower businesses and individuals to achieve their goals. With cutting-edge technology and innovative approach, we transform ideas into reality.</p>
+
+                    <h2>Our Values</h2>
+                    <ul class="values-list">
+                        <li>
+                            <span class="material-icons">check_circle</span>
+                            <strong>Innovation:</strong> Constantly pushing boundaries and exploring new possibilities
+                        </li>
+                        <li>
+                            <span class="material-icons">check_circle</span>
+                            <strong>Quality:</strong> Delivering excellence in everything we do
+                        </li>
+                        <li>
+                            <span class="material-icons">check_circle</span>
+                            <strong>Integrity:</strong> Operating with honesty and transparency
+                        </li>
+                        <li>
+                            <span class="material-icons">check_circle</span>
+                            <strong>Customer Focus:</strong> Putting our clients first in all decisions
+                        </li>
+                    </ul>
+
+                    <h2>Our Team</h2>
+                    <p>We have a diverse team of experienced professionals with expertise in various fields, working collaboratively to deliver outstanding results.</p>
+                </div>
+
+                <div class="about-stats">
+                    <div class="about-stat">
+                        <h3>500+</h3>
+                        <p>Happy Clients</p>
+                    </div>
+                    <div class="about-stat">
+                        <h3>1000+</h3>
+                        <p>Projects Completed</p>
+                    </div>
+                    <div class="about-stat">
+                        <h3>15+</h3>
+                        <p>Years Experience</p>
+                    </div>
+                    <div class="about-stat">
+                        <h3>50+</h3>
+                        <p>Team Members</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contactSection" class="content-section">
+            <div class="section-header">
+                <h1>Get In Touch</h1>
+                <p>We'd love to hear from you. Send us a message!</p>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="mdc-text-field mdc-text-field--filled">
+                            <input class="mdc-text-field__input" type="text" id="contactName" name="name" required>
+                            <span class="mdc-floating-label">Your Name</span>
+                            <span class="mdc-line-ripple"></span>
+                        </div>
+
+                        <div class="mdc-text-field mdc-text-field--filled">
+                            <input class="mdc-text-field__input" type="email" id="contactEmail" name="email" required>
+                            <span class="mdc-floating-label">Your Email</span>
+                            <span class="mdc-line-ripple"></span>
+                        </div>
+
+                        <div class="mdc-text-field mdc-text-field--filled mdc-text-field--textarea">
+                            <textarea class="mdc-text-field__input" id="contactMessage" name="message" rows="5" required></textarea>
+                            <span class="mdc-floating-label">Your Message</span>
+                            <span class="mdc-line-ripple"></span>
+                        </div>
+
+                        <button type="submit" class="mdc-button mdc-button--raised">
+                            <span class="mdc-button__ripple"></span>
+                            <span class="mdc-button__label">Send Message</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <span class="material-icons">location_on</span>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Address</h3>
+                            <p>123 Business Street<br>New York, NY 10001</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <span class="material-icons">phone</span>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Phone</h3>
+                            <p>+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <span class="material-icons">email</span>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>support@professional.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <span class="material-icons">schedule</span>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Business Hours</h3>
+                            <p>Mon - Fri: 9:00 AM - 6:00 PM<br>Sat - Sun: Closed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Transaction History Section -->
+        <section id="transactionsSection" class="content-section">
+            <div class="section-header">
+                <h1>Transaction History</h1>
+                <p>View all your deposits, withdrawals, spins, and commissions</p>
+            </div>
+
+            <div class="transactions-container">
+                <div class="transactions-filters">
+                    <button class="filter-btn active" data-filter="all">
+                        <span class="material-icons">unfold_more</span>
+                        All
+                    </button>
+                    <button class="filter-btn" data-filter="deposit">
+                        <span class="material-icons">add_circle</span>
+                        Deposit
+                    </button>
+                    <button class="filter-btn" data-filter="withdraw">
+                        <span class="material-icons">remove_circle</span>
+                        Withdraw
+                    </button>
+                    <button class="filter-btn" data-filter="spin">
+                        <span class="material-icons">casino</span>
+                        Spin
+                    </button>
+                    <button class="filter-btn" data-filter="commission">
+                        <span class="material-icons">trending_up</span>
+                        Commission
+                    </button>
+                </div>
+
+                <div class="transactions-list" id="transactionsList">
+                    <div class="empty-state">No transactions yet. Start by making a deposit or spin the wheel!</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/material-components-web@latest/dist/material-components-web.min.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content modal-success">
+            <div class="success-icon">
+                <span class="material-icons">check_circle</span>
+            </div>
+            <h2 id="successTitle">Success!</h2>
+            <p id="successMessage">Your transaction has been processed successfully.</p>
+            <button class="btn-submit" id="closeSuccessModal">Close</button>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="#home" class="bottom-nav-item active" data-section="home">
+            <span class="material-icons">home</span>
+            <span class="nav-label">Home</span>
+        </a>
+        <a href="#marketplace" class="bottom-nav-item" data-section="marketplace">
+            <span class="material-icons">shopping_cart</span>
+            <span class="nav-label">Market</span>
+        </a>
+        <a href="#orders" class="bottom-nav-item" data-section="orders">
+            <span class="material-icons">shopping_bag</span>
+            <span class="nav-label">Orders</span>
+        </a>
+        <!-- Notifications moved to top app bar -->
+        <!-- Settings moved to top app bar -->
+        <!-- About moved to top app bar -->
+        <a href="#transactions" class="bottom-nav-item" data-section="transactions">
+            <span class="material-icons">history</span>
+            <span class="nav-label">History</span>
+        </a>
+        <a href="#contact" class="bottom-nav-item" data-section="contact">
+            <span class="material-icons">email</span>
+            <span class="nav-label">Contact</span>
+        </a>
+    </nav>
+</body>
+</html>
